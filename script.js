@@ -13,7 +13,7 @@
     } else link.href = value;
   });
   const resume = document.getElementById('resume-link');
-  if (config.resume && resume) { resume.href = config.resume; resume.textContent = 'View résumé ↗'; }
+  if (config.resume) { resume.href = config.resume; resume.textContent = 'View résumé ↗'; }
   document.getElementById('year').textContent = new Date().getFullYear();
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.desktop-nav');
@@ -23,13 +23,23 @@
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation');
+    nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
   }));
-  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); return; }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      toggle.focus();
+    }
+  });
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
     });
   }, { threshold: 0.12 });
+  document.documentElement.classList.add('js-motion');
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 })();

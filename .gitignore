@@ -1,0 +1,8 @@
+tmp/
+node_modules/
+.DS_Store
+Thumbs.db
+
+assets/chest-xray-report.pdf
+
+assets/building-damage-report.pdf
